@@ -12,11 +12,17 @@ const business = {
   '@type': 'LocalBusiness',
   '@id': `${BASE_URL}/#business`,
   name: 'Yadenno Plastics PLC',
-  legalName: 'Yadeno Tiers and Plastics Work PLC',
+  legalName: 'Yadenno Tiers and Plastics Manufacturing PLC',
+    alternateName: 'Yadeno',
+  brand: {
+    '@type': 'Brand',
+    name: 'Yadenno Pipe',
+    alternateName: 'Yadeno Pipe',
+  },
   url: `${BASE_URL}/`,
   logo: `${BASE_URL}/logo.webp`,
   image: `${BASE_URL}/og-image.jpg`,
-  description: 'Ethiopian manufacturer of uPVC pressure and drainage pipes, PN4–PN16, 50–250 mm, 6 m lengths. Wholesale only.',
+  description: 'Yadenno Plastics PLC manufactures certified UPVC pressure and sewerage pipes from 50–250 mm and PN4–PN16 in Ethiopia.',
   telephone: '+251961363636',
   email: 'hello@yadenno.com',
   address: {
@@ -40,12 +46,13 @@ const business = {
     longitude: 38.637822,
   },
   hasMap: 'https://www.google.com/maps/search/?api=1&query=9.037928,38.637822',
-  areaServed: { '@type': 'Country', 'name': 'Ethiopia' },
+  areaServed: { '@type': 'Country', name: 'Ethiopia' },
   contactPoint: [
     { '@type': 'ContactPoint', telephone: '+251961363636', email: 'hello@yadenno.com', contactType: 'sales', availableLanguage: ['English', 'Amharic'] },
     { '@type': 'ContactPoint', telephone: '+251967363636', email: 'yadennoplc@gmail.com', contactType: 'sales', availableLanguage: ['English', 'Amharic'] },
   ],
-  sameAs: ['https://www.facebook.com/<your-page>'],
+  // To add social pages later, uncomment and use real links only:
+  // sameAs: ['https://www.facebook.com/YOUR-REAL-PAGE'],
 }
 
 // The kind of page, for Google
