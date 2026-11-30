@@ -13,7 +13,7 @@ const business = {
   '@id': `${BASE_URL}/#business`,
   name: 'Yadenno Plastics PLC',
   legalName: 'Yadenno Tiers and Plastics Manufacturing PLC',
-    alternateName: 'Yadeno',
+  alternateName: ['Yadeno', 'Yadenno PVC Pipe Factory'],
   brand: {
     '@type': 'Brand',
     name: 'Yadenno Pipe',
@@ -51,8 +51,8 @@ const business = {
     { '@type': 'ContactPoint', telephone: '+251961363636', email: 'hello@yadenno.com', contactType: 'sales', availableLanguage: ['English', 'Amharic'] },
     { '@type': 'ContactPoint', telephone: '+251967363636', email: 'yadennoplc@gmail.com', contactType: 'sales', availableLanguage: ['English', 'Amharic'] },
   ],
-  // To add social pages later, uncomment and use real links only:
-  // sameAs: ['https://www.facebook.com/YOUR-REAL-PAGE'],
+
+  sameAs: ['https://www.facebook.com/yadennopvc'],
 }
 
 // The kind of page, for Google
@@ -82,6 +82,13 @@ for (const [path, languages] of Object.entries(PAGE_META)) {
       '@context': 'https://schema.org',
       '@graph': [
         business,
+        {
+          '@type': 'WebSite',
+          '@id': `${BASE_URL}/#website`,
+          name: 'Yadenno Plastics PLC',
+          alternateName: ['Yadenno', 'Yadenno PVC', 'Yadenno PVC Pipe Factory'],
+          url: `${BASE_URL}/`,
+        },
         {
           '@type': pageTypes[path] || 'WebPage',
           '@id': `${url}#webpage`,
