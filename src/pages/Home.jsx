@@ -171,7 +171,7 @@ export default function Home() {
               <p className="text-accent font-mono text-sm font-bold uppercase tracking-widest mb-3">{t('home_quality_eyebrow')}</p>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
                 {t('home_quality_title')}
-                <span className="block text-accent">{t('home_quality_title_accent')}</span>
+                {' '}<span className="block text-accent">{t('home_quality_title_accent')}</span>
               </h2>
               <p className="text-steel mt-5 text-base leading-relaxed max-w-md">
                 {t('home_quality_desc')}
@@ -208,7 +208,7 @@ export default function Home() {
               <p className="text-accent font-mono text-sm font-bold uppercase tracking-widest mb-3">{t('home_applications_eyebrow')}</p>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
                 {t('home_applications_title')}
-                <span className="block text-accent">{t('home_applications_title_accent')}</span>
+                {' '}<span className="block text-accent">{t('home_applications_title_accent')}</span>
               </h2>
               <p className="text-gray-300 mt-5 text-base leading-relaxed max-w-xl">
                 {t('home_applications_desc')}
@@ -253,7 +253,7 @@ export default function Home() {
               <p className="text-accent font-mono text-sm font-bold uppercase tracking-widest mb-3">{t('home_quote_eyebrow')}</p>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-primary tracking-tight leading-tight">
                 {t('home_quote_title')}
-                <span className="block text-accent">{t('home_quote_title_accent')}</span>
+                {' '}<span className="block text-accent">{t('home_quote_title_accent')}</span>
               </h2>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-steel">
                 {t('home_quote_desc')}

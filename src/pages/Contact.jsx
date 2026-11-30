@@ -19,7 +19,7 @@ export default function Contact() {
           <p className="text-accent font-mono text-sm font-bold uppercase tracking-widest mb-3">{t('contact_quote_eyebrow')}</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight leading-tight">
             {t('contact_quote_title')}
-            <span className="block text-accent">{t('contact_quote_title_accent')}</span>
+            {' '}<span className="block text-accent">{t('contact_quote_title_accent')}</span>
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-steel">
             {t('contact_quote_desc')}
