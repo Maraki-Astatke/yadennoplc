@@ -1,45 +1,93 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext.jsx'
+import Icon from './Icon.jsx'
 
 export default function Hero() {
   const { t, localePath } = useLanguage()
 
   return (
-    <section className="relative overflow-hidden bg-[#eaf6fc] pt-28 sm:pt-32" aria-label="Yadenno Plastics PLC hero">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_84%_16%,rgba(255,255,255,.95),transparent_38%)]" aria-hidden="true" />
-      <div className="section-container relative grid items-center gap-8 py-12 lg:grid-cols-[1.03fr_.97fr] lg:gap-14 lg:py-16">
-        <div className="max-w-2xl">
-          <p className="mb-5 flex items-center gap-3 text-xs font-black uppercase tracking-[.18em] text-accent before:h-[3px] before:w-9 before:bg-accent">
-            {t('hero_certified')}
+    <section
+      className="relative overflow-hidden bg-gradient-to-b from-[#eef6fb] via-[#f6fafd] to-white pt-[72px] sm:pt-20"
+      aria-label="Yadenno Plastics PLC hero"
+    >
+      {/* Soft background light — no patterns */}
+      <div className="pointer-events-none absolute -top-40 right-[-10%] h-[42rem] w-[42rem] rounded-full bg-[#dbeef8] opacity-70 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
+
+      <div className="section-container relative grid items-center gap-14 py-14 sm:py-16 lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:py-16">
+        {/* Text */}
+        <div className="max-w-2xl max-lg:mx-auto max-lg:text-center">
+          <p className="mb-7 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-white py-1.5 pl-1.5 pr-4 text-xs font-bold uppercase tracking-[.14em] text-accent-dark shadow-sm">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-white">
+              <Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} />
+            </span>
+            {t('hero_certified')} · ES ISO 1452-1 &amp; 2
           </p>
-          <h1 className="text-[42px] font-black leading-[.98] tracking-[-.045em] text-primary sm:text-6xl lg:text-7xl">
+
+          <h1 className="text-[44px] font-black leading-[.98] tracking-[-.045em] text-primary sm:text-6xl lg:text-7xl">
             {t('hero_brand_prefix')} <span className="text-accent">{t('hero_brand_plastics')}</span> {t('hero_brand_suffix')}
           </h1>
+
           <p className="mt-6 text-xl font-bold text-primary sm:text-2xl">{t('hero_tagline')}</p>
-          <p className="mt-4 max-w-xl text-base leading-7 text-steel-dark sm:text-lg">{t('hero_description')}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link to={`${localePath('/contact')}#quote`} className="inline-flex min-h-[52px] items-center justify-center rounded-lg bg-primary px-6 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-primary-light">{t('nav_quote')}</Link>
-            <Link to={localePath('/products')} className="inline-flex min-h-[52px] items-center justify-center rounded-lg border-2 border-primary px-6 py-3 font-bold text-primary transition hover:bg-primary/10 hover:-translate-y-0.5">{t('hero_cta')}</Link>
+
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-steel max-lg:mx-auto sm:text-lg">
+            {t('hero_description')}
+          </p>
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row max-lg:justify-center">
+            <Link
+              to={`${localePath('/contact')}#quote`}
+              className="group inline-flex min-h-[54px] items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3.5 font-bold text-white shadow-[0_14px_30px_-8px_rgba(19,45,70,.45)] transition hover:-translate-y-0.5 hover:bg-primary-light"
+            >
+              {t('nav_quote')}
+              <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2.5} />
+            </Link>
+            <Link
+              to={localePath('/products')}
+              className="inline-flex min-h-[54px] items-center justify-center rounded-xl border border-primary/20 bg-white px-7 py-3 font-bold text-primary shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40"
+            >
+              {t('hero_cta')}
+            </Link>
           </div>
-          <div className="mt-9 grid grid-cols-3 gap-3 border-t border-primary/15 pt-6">
-            <div><strong className="block text-base text-primary sm:text-xl">50–250 mm</strong><span className="text-[10px] font-bold uppercase tracking-wider text-steel">{t('home_spec_diameter')}</span></div>
-            <div><strong className="block text-base text-primary sm:text-xl">PN4–PN16</strong><span className="text-[10px] font-bold uppercase tracking-wider text-steel">{t('home_spec_pressure')}</span></div>
-            <div><strong className="block text-sm text-primary sm:text-lg">ES ISO 1452</strong><span className="text-[10px] font-bold uppercase tracking-wider text-steel">{t('home_spec_quality')}</span></div>
-          </div>
+
         </div>
 
-        <div className="relative h-[30vh] lg:h-auto lg:min-h-[560px]">
-          <div className="absolute inset-0 overflow-hidden rounded-[30px_30px_8px_30px] border border-[#c7e1ee] bg-white shadow-[0_28px_75px_rgba(19,45,70,.16)]">
+        {/* Visual */}
+        <div className="relative mx-auto w-full max-w-[560px]">
+          <div className="relative aspect-square">
+            {/* Soft circle behind the product */}
+            <div className="absolute inset-[6%] rounded-full bg-gradient-to-br from-white via-[#eaf5fb] to-[#d6eaf5] shadow-[inset_0_2px_40px_rgba(255,255,255,.9),0_40px_80px_-30px_rgba(19,45,70,.35)] ring-1 ring-primary/5" aria-hidden="true" />
+
             <img
-              src="/orange-bg.webp"
+              src="/grey-bg.webp"
               alt="Yadenno UPVC pipe range"
+              width="500"
+              height="500"
               fetchPriority="high"
-              className="h-full w-full object-contain p-3 sm:p-6"
+              className="relative h-full w-full object-contain p-[11%] drop-shadow-[0_30px_35px_rgba(19,45,70,.25)]"
             />
-          </div>
-          <div className="absolute -bottom-3 -left-3 flex h-24 w-24 flex-col items-center justify-center rounded-full border-[6px] border-[#eaf6fc] bg-primary text-center text-white sm:h-32 sm:w-32">
-            <strong className="text-sm tracking-wider text-accent sm:text-base">{t('hero_badge_title')}</strong>
-            <span className="mt-1 max-w-20 text-[8px] leading-tight sm:text-[10px]">{t('hero_badge_desc')}</span>
+
+            {/* Location card */}
+            <div className="absolute right-0 top-[8%] flex origin-top-right items-center gap-3 rounded-2xl border border-primary/5 bg-white/95 px-4 py-3 shadow-card-hover backdrop-blur max-sm:scale-90">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent-dark">
+                <Icon name="factory" className="h-5 w-5" />
+              </span>
+              <span className="text-left leading-tight">
+                <span className="block text-sm font-bold text-primary">{t('hero_location')}</span>
+                <span className="block text-xs text-steel">{t('hero_manufacturer')} · {t('hero_country')}</span>
+              </span>
+            </div>
+
+            {/* Quality card */}
+            <div className="absolute bottom-[8%] left-0 flex origin-bottom-left items-center gap-3 rounded-2xl bg-primary px-4 py-3 text-white shadow-[0_20px_40px_-12px_rgba(19,45,70,.5)] max-sm:scale-90">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-white">
+                <Icon name="shield" className="h-5 w-5" />
+              </span>
+              <span className="text-left leading-tight">
+                <span className="block text-sm font-bold tracking-wide text-accent-light">{t('hero_badge_title')}</span>
+                <span className="block text-xs text-slate-300">{t('hero_badge_desc')}</span>
+              </span>
+            </div>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLanguage } from '../context/LanguageContext.jsx'
+import Icon from './Icon.jsx'
 
 const INITIAL_FORM = { name: '', phone: '', diameter: '', pnClass: '', orderDetails: '' }
 
@@ -10,7 +11,7 @@ const INITIAL_FORM = { name: '', phone: '', diameter: '', pnClass: '', orderDeta
  * place. `idPrefix` keeps input ids unique when the form is rendered
  * more than once on the same page.
  */
-export default function QuoteForm({ idPrefix = 'quote' }) {
+export default function QuoteForm({ idPrefix = 'quote', id }) {
   const { t } = useLanguage()
   const [form, setForm] = useState(INITIAL_FORM)
   const [submitted, setSubmitted] = useState(false)
@@ -44,12 +45,20 @@ export default function QuoteForm({ idPrefix = 'quote' }) {
 
   return (
     <form
+      id={id}
       onSubmit={handleSubmit}
-      className="grid h-full grid-cols-1 sm:grid-cols-2 gap-5 rounded-sm border-2 border-accent/30 bg-surface-light p-6 sm:p-8"
+      className="relative grid h-full grid-cols-1 content-start gap-5 overflow-hidden rounded-3xl border border-primary/10 bg-white p-6 shadow-card-hover sm:grid-cols-2 sm:p-9"
     >
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-accent via-accent-light to-primary" aria-hidden="true" />
+      <div className="flex items-center gap-3 border-b border-primary/10 pb-5 sm:col-span-2">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/10 text-accent-dark">
+          <Icon name="clipboard" className="h-5 w-5" />
+        </span>
+        <p className="text-lg font-bold text-primary">{t('home_quote_eyebrow')}</p>
+      </div>
       {fields.map((field) => (
         <div key={field.id}>
-          <label htmlFor={field.id} className="mb-1.5 block text-sm font-medium text-primary">{field.label}</label>
+          <label htmlFor={field.id} className="mb-1.5 block text-sm font-semibold text-primary">{field.label}</label>
           <input
             id={field.id}
             name={field.key}
@@ -58,13 +67,13 @@ export default function QuoteForm({ idPrefix = 'quote' }) {
             value={form[field.key]}
             onChange={handleChange}
             placeholder={field.placeholder}
-            className="w-full rounded-md border border-black/10 bg-white px-4 py-2.5 text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-xl border border-primary/15 bg-surface-light/60 px-4 py-3 text-primary placeholder:text-steel/60 transition focus:border-accent focus:bg-white focus:outline-none focus:ring-4 focus:ring-accent/15"
           />
         </div>
       ))}
 
       <div className="sm:col-span-2">
-        <label htmlFor={`${idPrefix}-order-details`} className="mb-1.5 block text-sm font-medium text-primary">{t('home_order_details')}</label>
+        <label htmlFor={`${idPrefix}-order-details`} className="mb-1.5 block text-sm font-semibold text-primary">{t('home_order_details')}</label>
         <textarea
           id={`${idPrefix}-order-details`}
           name="orderDetails"
@@ -72,16 +81,17 @@ export default function QuoteForm({ idPrefix = 'quote' }) {
           value={form.orderDetails}
           onChange={handleChange}
           rows={4}
-          className="w-full resize-none rounded-md border border-black/10 bg-white px-4 py-2.5 text-primary focus:outline-none focus:ring-2 focus:ring-accent"
+          className="w-full resize-none rounded-xl border border-primary/15 bg-surface-light/60 px-4 py-3 text-primary transition focus:border-accent focus:bg-white focus:outline-none focus:ring-4 focus:ring-accent/15"
         />
       </div>
 
-      <button type="submit" className="btn-accent inline-flex w-full justify-center sm:col-span-2">
+      <button type="submit" className="btn-accent w-full py-3.5 text-base sm:col-span-2">
+        <Icon name="chat" className="h-5 w-5" />
         {t('hero_whatsapp')}
       </button>
 
       {submitted && (
-        <p className="text-sm text-green-600 text-center sm:col-span-2 pt-2">
+        <p role="status" className="rounded-xl bg-green-50 px-4 py-3 text-center text-sm text-green-700 sm:col-span-2">
           {t('contact_form_success')}
         </p>
       )}
