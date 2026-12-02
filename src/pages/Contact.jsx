@@ -7,13 +7,6 @@ import { PageHeader, SectionHeading, Steps } from '../components/ui.jsx'
 export default function Contact() {
   const { t } = useLanguage()
 
-  const quick = [
-    { icon: 'phone', label: t('contact_call_sales'), value: '+251 961 36 36 36', href: 'tel:+251961363636' },
-    { icon: 'chat', label: t('contact_whatsapp_label'), value: t('contact_whatsapp_desc'), href: 'https://wa.me/251961363636', external: true },
-    { icon: 'mail', label: t('contact_email'), value: 'hello@yadenno.com', href: 'mailto:hello@yadenno.com' },
-    { icon: 'clock', label: t('footer_working_hours'), value: `${t('footer_working_days')} · ${t('footer_working_time')}` },
-  ]
-
   const steps = [
     { icon: 'clipboard', n: 1 },
     { icon: 'chat', n: 2 },
@@ -23,39 +16,7 @@ export default function Contact() {
 
   return (
     <div>
-      <PageHeader eyebrow={t('nav_contact')} title={t('contact_title')} subtitle={t('contact_subtitle')} />
-
-      {/* Quick contact cards */}
-      <section className="section-container relative z-10 -mt-10">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {quick.map((q) => {
-            const inner = (
-              <>
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent-dark transition-colors group-hover:bg-accent group-hover:text-white">
-                  <Icon name={q.icon} className="h-5 w-5" />
-                </span>
-                <span className="min-w-0">
-                  <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-steel">{q.label}</span>
-                  <span className={`block break-words font-semibold text-primary transition-colors ${q.href ? 'underline decoration-primary/20 underline-offset-4 group-hover:text-accent-dark group-hover:decoration-accent group-hover:decoration-2' : ''}`}>{q.value}</span>
-                </span>
-              </>
-            )
-            const cls = 'group flex items-center gap-4 rounded-2xl border border-primary/10 bg-white p-5 shadow-card transition-all duration-300 max-sm:flex-col max-sm:gap-3 max-sm:text-center'
-            return q.href ? (
-              <a
-                key={q.label}
-                href={q.href}
-                {...(q.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className={`${cls} hover:-translate-y-1 hover:border-accent/50 hover:shadow-card-hover`}
-              >
-                {inner}
-              </a>
-            ) : (
-              <div key={q.label} className={cls}>{inner}</div>
-            )
-          })}
-        </div>
-      </section>
+      <PageHeader eyebrow={t('nav_contact')} title={t('contact_title')} subtitle={t('contact_subtitle')} compact />
 
       <section className="section-container grid items-start gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16">
         {/* Factory quotation information */}

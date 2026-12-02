@@ -176,14 +176,12 @@ p.text-accent {
 
   /* Phone / email links: clearly look clickable */
   .contact-link {
-    @apply inline-flex w-fit items-center gap-1.5 font-semibold text-primary underline decoration-primary/20 decoration-1 underline-offset-4 transition-colors duration-200;
+    @apply inline-flex w-fit items-center gap-1.5 font-semibold text-primary no-underline transition-colors duration-200;
   }
 
   .contact-link:hover,
   .contact-link:focus-visible {
     color: var(--brand-accent-dark);
-    text-decoration-color: var(--brand-accent);
-    text-decoration-thickness: 2px;
   }
 
   .contact-link-light {

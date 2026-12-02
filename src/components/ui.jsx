@@ -30,7 +30,7 @@ export function SectionHeading({ eyebrow, title, accent, desc, light = false, ce
 }
 
 /** Dark page banner with the page's single <h1>. Optional background image. */
-export function PageHeader({ title, subtitle, eyebrow, image }) {
+export function PageHeader({ title, subtitle, eyebrow, image, compact = false }) {
   const { t, localePath } = useLanguage()
   return (
     <section className="relative overflow-hidden bg-primary pt-[72px] sm:pt-20">
@@ -44,8 +44,8 @@ export function PageHeader({ title, subtitle, eyebrow, image }) {
       <div className="absolute inset-0 bg-gradient-to-br from-primary-dark via-primary/90 to-primary/70" aria-hidden="true" />
       <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
 
-      <div className="section-container relative py-16 max-lg:text-center sm:py-24">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-400">
+      <div className={`section-container relative max-lg:text-center ${compact ? 'py-10 sm:py-14' : 'py-16 sm:py-24'}`}>
+        <nav aria-label="Breadcrumb" className={`${compact ? 'mb-4' : 'mb-6'} text-sm text-slate-400`}>
           <Link to={localePath('/')} className="transition-colors hover:text-white">{t('nav_home')}</Link>
           <span className="mx-2 text-slate-500">/</span>
           <span className="text-slate-200">{eyebrow}</span>
@@ -54,7 +54,7 @@ export function PageHeader({ title, subtitle, eyebrow, image }) {
           {title}
         </h1>
         {subtitle && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 max-lg:mx-auto">{subtitle}</p>}
-        <div className="mt-8 h-1 w-16 rounded-full bg-accent max-lg:mx-auto" aria-hidden="true" />
+        <div className={`${compact ? 'mt-6' : 'mt-8'} h-1 w-16 rounded-full bg-accent max-lg:mx-auto`} aria-hidden="true" />
       </div>
     </section>
   )
