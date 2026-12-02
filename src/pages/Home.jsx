@@ -123,7 +123,6 @@ export default function Home() {
 
       {/* ── Product Section ── */}
       <section className="relative overflow-hidden bg-primary py-20 sm:py-24">
-        <div className="bg-grid absolute inset-0 opacity-[.05]" aria-hidden="true" />
         <div className="absolute -right-32 top-0 h-96 w-96 rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
         <div className="section-container relative">
           <div className="mb-12 flex flex-col gap-6 max-lg:items-center lg:flex-row lg:items-end lg:justify-between">
@@ -214,7 +213,6 @@ export default function Home() {
 
       {/* ── Applications and Supply Section ── */}
       <section className="relative overflow-hidden bg-primary py-20 sm:py-24">
-        <div className="bg-grid absolute inset-0 opacity-[.05]" aria-hidden="true" />
         <div className="section-container relative">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className="max-lg:text-center">

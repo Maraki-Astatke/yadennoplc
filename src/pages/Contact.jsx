@@ -88,7 +88,6 @@ export default function Contact() {
       </section>
 
       <section className="relative overflow-hidden bg-primary text-white">
-        <div className="bg-grid absolute inset-0 opacity-[.05]" aria-hidden="true" />
         <div className="section-container relative py-20 sm:py-24">
           <div className="mb-10 flex flex-col gap-6 max-lg:items-center lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading light eyebrow={t('contact_location_eyebrow')} title={t('contact_location_title')} />

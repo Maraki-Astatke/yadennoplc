@@ -130,7 +130,6 @@ export default function About() {
 
       {/* Values */}
       <section className="relative overflow-hidden bg-primary">
-        <div className="bg-grid absolute inset-0 opacity-[.05]" aria-hidden="true" />
         <div className="section-container relative py-20 sm:py-24">
           <h2 className="section-title mb-12 text-center text-white">{t('about_values_title')}</h2>
           <div className="grid gap-6 md:grid-cols-3">

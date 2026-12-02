@@ -42,7 +42,6 @@ export function PageHeader({ title, subtitle, eyebrow, image }) {
         />
       )}
       <div className="absolute inset-0 bg-gradient-to-br from-primary-dark via-primary/90 to-primary/70" aria-hidden="true" />
-      <div className="bg-grid absolute inset-0 opacity-[.07]" aria-hidden="true" />
       <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
 
       <div className="section-container relative py-16 max-lg:text-center sm:py-24">
@@ -114,7 +113,6 @@ export function CtaBand({ title, desc, button, spacing = 'py-16 sm:py-20' }) {
   return (
     <section className={`section-container ${spacing}`}>
       <div className="relative overflow-hidden rounded-3xl bg-primary px-6 py-14 text-center shadow-[0_30px_80px_rgba(19,45,70,.25)] sm:px-12 sm:py-16">
-        <div className="bg-grid absolute inset-0 opacity-[.06]" aria-hidden="true" />
         <div className="absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-accent/25 blur-3xl" aria-hidden="true" />
         <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-sky-400/10 blur-3xl" aria-hidden="true" />
         <div className="relative">
