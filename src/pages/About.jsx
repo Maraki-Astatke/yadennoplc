@@ -1,19 +1,12 @@
 import { useLanguage } from '../context/LanguageContext.jsx'
 import Icon from '../components/Icon.jsx'
-import { PageHeader, SectionHeading, CtaBand } from '../components/ui.jsx'
+import { PageHeader, SectionHeading } from '../components/ui.jsx'
 
 export default function About() {
   const { t } = useLanguage()
 
   const values = [1, 2, 3].map((n) => ({ title: t(`about_value_${n}`), desc: t(`about_value_${n}_desc`) }))
   const valueIcons = ['shield', 'truck', 'factory']
-
-  const stats = [
-    { value: '50–250', label: t('home_spec_diameter') },
-    { value: 'PN4–PN16', label: t('home_spec_pressure') },
-    { value: 'ES ISO 1452', label: t('home_spec_quality') },
-    { value: t('hero_country'), label: t('home_supply_title') },
-  ]
 
   const serve = [
     { icon: 'building', n: 1 },
@@ -31,30 +24,13 @@ export default function About() {
 
   return (
     <div>
-      <PageHeader eyebrow={t('nav_about')} title={t('about_title')} subtitle={t('hero_tagline')} image="/fabrica.webp" />
-
-      {/* Intro + stats */}
-      <section className="bg-white">
-        <div className="section-container py-16 sm:py-20">
-          <p className="mx-auto max-w-4xl text-center text-xl leading-relaxed text-primary sm:text-2xl">
-            {t('about_intro')}
-          </p>
-          <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-primary/10 bg-primary/10 lg:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col bg-white px-6 py-7 text-center">
-                <dt className="order-2 mt-1 font-mono text-[11px] font-bold uppercase tracking-widest text-steel">{s.label}</dt>
-                <dd className="text-2xl font-extrabold tracking-tight text-primary sm:text-3xl">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <PageHeader eyebrow={t('nav_about')} title={t('about_title')} subtitle={t('hero_tagline')} image="/fabrica.webp" compact />
 
       {/* Mission + Facility */}
       <section className="bg-surface-light py-16 sm:py-20">
         <div className="section-container grid items-stretch gap-8 lg:grid-cols-2">
           <div className="relative min-h-[320px] overflow-hidden rounded-3xl shadow-card-hover">
-            <img src="/fabrica.webp" alt={t('about_facility_title')} width="1600" height="897" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="/hero-pipes.jpg" alt={t('about_facility_title')} width="1122" height="1402" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/10 to-transparent" aria-hidden="true" />
             <p className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-primary">
               <Icon name="pin" className="h-4 w-4 text-accent-dark" />
@@ -148,32 +124,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* Locations (new) */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="section-container">
-          <SectionHeading className="mb-10" eyebrow={t('about_locations_eyebrow')} title={t('about_locations_title')} />
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { icon: 'factory', label: t('footer_factory'), text: t('contact_info_address') },
-              { icon: 'building', label: t('contact_office_label'), text: t('contact_office_address') },
-              { icon: 'clock', label: t('footer_working_hours'), text: `${t('footer_working_days')} · ${t('footer_working_time')}` },
-            ].map((loc) => (
-              <div key={loc.label} className="flex gap-4 rounded-2xl border border-primary/10 bg-surface-light/60 p-6 max-sm:flex-col max-sm:items-center max-sm:gap-3 max-sm:text-center">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-accent">
-                  <Icon name={loc.icon} className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="mb-1 font-mono text-[11px] font-bold uppercase tracking-widest text-accent-dark">{loc.label}</h3>
-                  <p className="font-semibold leading-relaxed text-primary">{loc.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CtaBand title={t('home_cta_title')} desc={t('home_cta_desc')} button={t('home_cta_button')} />
     </div>
   )
 }

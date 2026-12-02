@@ -50,7 +50,7 @@ export function PageHeader({ title, subtitle, eyebrow, image, compact = false })
           <span className="mx-2 text-slate-500">/</span>
           <span className="text-slate-200">{eyebrow}</span>
         </nav>
-        <h1 className="max-w-3xl max-lg:mx-auto text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h1 className={`${compact ? 'max-w-4xl' : 'max-w-3xl'} max-lg:mx-auto text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl`}>
           {title}
         </h1>
         {subtitle && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 max-lg:mx-auto">{subtitle}</p>}
