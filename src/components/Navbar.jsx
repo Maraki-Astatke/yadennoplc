@@ -142,11 +142,7 @@ export default function Navbar() {
             {t('nav_quote')}
           </Link>
 
-          <div className="mt-3 flex items-center justify-between border-t border-primary/5 pt-4">
-            <a href="tel:+251961363636" className="flex items-center gap-2 text-sm font-semibold text-primary underline decoration-primary/20 underline-offset-4 hover:text-accent-dark hover:decoration-accent">
-              <Icon name="phone" className="h-4 w-4 text-accent-dark" />
-              +251 961 36 36 36
-            </a>
+          <div className="mt-3 flex items-center justify-center border-t border-primary/5 pt-4">
             <div className="flex gap-2">
               {LANGUAGES.map((l) => (
                 <Link
